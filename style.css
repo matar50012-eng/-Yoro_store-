@@ -25,3 +25,7 @@ body:has(.product.open){overflow:hidden}
 .product.open{position:fixed;inset:0;z-index:10;overflow:auto;border:0;border-radius:0;padding:60px max(0px,calc(50% - 260px)) 30px}
 .product.open .product-image img{max-height:65vh;object-fit:contain}
 .back{position:fixed;top:12px;right:12px;z-index:11;border:0;border-radius:8px;padding:8px 16px;background:#171717;color:#fff;font:700 14px Cairo;cursor:pointer}
+.product-image{position:relative}
+.nav-img{position:absolute;top:50%;transform:translateY(-50%);direction:ltr;width:34px;height:34px;border:0;border-radius:50%;background:#fffd;color:#111;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0003}
+.nav-img.prev{right:8px}
+.nav-img.next{left:8px}
