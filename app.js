@@ -140,3 +140,16 @@ if(db){
 }
 loadProducts();updateCart();
 
+document.addEventListener("click",e=>{
+  if(e.target.closest(".back"))return history.back();
+  const card=e.target.closest(".product");
+  if(!card||card.classList.contains("open")||e.target.closest("button,select,a,input,.thumbs"))return;
+  card.classList.add("open");
+  card.scrollTop=0;
+  card.insertAdjacentHTML("beforeend",'<button class="back">رجوع</button>');
+  history.pushState({product:true},"");
+});
+window.addEventListener("popstate",()=>{
+  document.querySelector(".product.open")?.classList.remove("open");
+  document.querySelector(".back")?.remove();
+});
