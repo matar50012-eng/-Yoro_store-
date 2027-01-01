@@ -153,3 +153,23 @@ window.addEventListener("popstate",()=>{
   document.querySelector(".product.open")?.classList.remove("open");
   document.querySelector(".back")?.remove();
 });
+const grid=$("productGrid");
+function addArrows(){
+  grid.querySelectorAll(".product").forEach(card=>{
+    const box=card.querySelector(".product-image");
+    if(!card.querySelector(".thumbs")||box.querySelector(".nav-img"))return;
+    box.insertAdjacentHTML("beforeend",'<button type="button" class="nav-img prev" aria-label="السابقة">›</button><button type="button" class="nav-img next" aria-label="التالية">‹</button>');
+  });
+}
+new MutationObserver(addArrows).observe(grid,{childList:true});
+addArrows();
+grid.addEventListener("click",e=>{
+  const btn=e.target.closest(".nav-img");
+  if(!btn)return;
+  const card=btn.closest(".product");
+  const main=card.querySelector(".main-img");
+  const list=[...card.querySelectorAll(".thumbs img")].map(t=>t.src);
+  const step=btn.classList.contains("next")?1:-1;
+  main.src=list[(list.indexOf(main.src)+step+list.length)%list.length];
+});
+
