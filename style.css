@@ -4,3 +4,20 @@
 #toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:fit-content;max-width:90%;background:#171717;color:#fff;padding:12px 20px;border-radius:8px;z-index:20;display:none}#toast.show{display:block}
 .thumbs{display:flex;gap:6px;margin-bottom:8px}.thumbs img{width:44px;height:44px;object-fit:cover;border-radius:6px;cursor:pointer}.color{width:100%;padding:8px;font-family:inherit}
 @media(max-width:700px){.topbar{padding:0 4%}.topbar nav{display:none}.hero,.product-grid{grid-template-columns:1fr}.section-head{display:block}}
+/* منتجين جنب بعض + الوصف تحت الصورة */
+.product-image{height:auto;display:block}
+.product-image img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.product-image .thumbs{padding:6px 6px 0;margin:0;flex-wrap:wrap}
+.product-image .thumbs img{width:32px;height:32px;object-fit:cover}
+
+@media(max-width:760px){
+  .section{padding:40px 3%}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-info{padding:10px}
+  .product-info h3{font-size:14px}
+  .product-info p{font-size:11px}
+  .product-bottom{flex-direction:column;align-items:stretch;gap:8px;margin-top:10px}
+  .product-bottom button{width:100%;padding:9px 6px;font-size:12px}
+  .color{font-size:11px;padding:6px}
+}
+
